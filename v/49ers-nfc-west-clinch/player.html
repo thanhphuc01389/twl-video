@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The 49ers clinched the NFC West earliest since 2011</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d0f12;--panel:#161a1f;--fg:#f2efe9;--muted:#9aa3ad;--accent:#d8452f;--line:#2a3038}
+html,body{background:var(--bg);color:var(--fg);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body::before{content:"";position:fixed;inset:-40px;background:url("thumb.png") center/cover;filter:blur(28px) brightness(.55)}
+
+.stage{position:absolute;inset:0;overflow:hidden}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;background:transparent}
+.hit{position:absolute;inset:0;z-index:1;display:block;cursor:pointer}
+.hint{position:absolute;top:10px;right:10px;z-index:2;pointer-events:none;padding:7px 11px;white-space:nowrap;border-radius:999px;background:rgba(13,15,18,.78);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:13px;font-weight:700}
+.ctrl{position:absolute;left:10px;top:10px;z-index:2;display:flex;gap:8px}
+.ctrl button{height:34px;min-width:34px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(13,15,18,.78);color:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.ctrl button.on{background:var(--accent);border-color:transparent}
+.ctrl button[hidden]{display:none}
+.prog{position:absolute;left:0;right:0;bottom:0;height:4px;z-index:2;pointer-events:none;background:rgba(255,255,255,.18)}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+
+</style>
+</head>
+<body>
+<div class="stage">
+  <video id="v" src="video.mp4" poster="thumb.png" autoplay muted playsinline preload="auto"></video>
+  <a class="hit" href="https://theamericawelost.feji.io/blog/49ers-rams-nfc-west-clinch-earliest-since-2011" target="_blank" rel="noopener" aria-label="Read the full story"></a>
+  <span class="hint">Full story &rarr;</span>
+  <div class="ctrl">
+    <button id="pp" type="button" aria-label="Pause">&#10074;&#10074;</button>
+    <button id="s" class="on" type="button">&#128264; Tap for sound</button>
+  </div>
+  <div class="prog"><i id="bar"></i></div>
+</div>
+<script>
+const v = document.getElementById('v'), pp = document.getElementById('pp'), s = document.getElementById('s'), bar = document.getElementById('bar');
+const syncPP = () => { pp.innerHTML = v.paused ? '&#9654;' : '&#10074;&#10074;'; pp.setAttribute('aria-label', v.paused ? 'Play' : 'Pause'); };
+pp.addEventListener('click', () => { v.paused ? v.play() : v.pause(); });
+s.addEventListener('click', () => { v.muted = false; v.play(); });
+v.addEventListener('play', syncPP);
+v.addEventListener('pause', syncPP);
+v.addEventListener('volumechange', () => { s.hidden = !v.muted; });
+v.addEventListener('timeupdate', () => { bar.style.width = (v.duration ? (100 * v.currentTime) / v.duration : 0) + '%'; });
+v.play().catch(syncPP);
+syncPP();
+</script>
+</body>
+</html>

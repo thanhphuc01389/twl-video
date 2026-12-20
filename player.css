@@ -1,0 +1,98 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, p { margin: 0 }
+button { color: inherit; font: inherit; background: none; border: none; padding: 0; cursor: pointer }
+button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+button, .pill { display: inline-flex; align-items: center; justify-content: center }
+:focus-visible { outline: 3px solid #a695ff; outline-offset: 3px }
+svg {
+  display: block; width: 21px; height: 21px; stroke: currentColor; stroke-width: 1.85;
+  stroke-linecap: round; stroke-linejoin: round; fill: none; pointer-events: none;
+}
+.solid { stroke: none; fill: currentColor }
+.embed { background: black; overflow: hidden }
+.embed .player { width: 100vw; height: 100vh }
+.player {
+  --tint: #ad9bff; --inset: clamp(14px, 2.3vw, 26px);
+  position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; isolation: isolate;
+  background: black; color: #fff; font: 500 14px/1.4 Manrope, Arial, sans-serif; user-select: none;
+}
+.player video { display: block; width: 100%; height: 100%; object-fit: contain; cursor: pointer }
+.player:fullscreen { width: 100%; height: 100%; border-radius: 0 }
+.player .icons { width: 0; height: 0; position: absolute }
+.player button { min-width: 34px; min-height: 36px }
+.center {
+  position: absolute; inset: 0; margin: auto; width: clamp(60px, 8vw, 90px); aspect-ratio: 1;
+  border-radius: 50%; background: #ffffff30; border: 1.5px solid #ffffffad;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 4px 24px #0204182e, inset 0 0 13px #fff2;
+  transition: transform .2s, background .2s;
+}
+.center svg { width: 42%; height: 42%; margin-left: 4%; filter: drop-shadow(0 1px 3px #0002) }
+.center:hover { transform: scale(1.06); background: #ffffff50 }
+.playing .center, .player:has(.speed[aria-expanded=true]) .center { display: none }
+.controls {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 52px var(--inset) 14px;
+  background: linear-gradient(transparent, #0006 38%, #000d 110%); pointer-events: none;
+  transition: opacity .2s;
+}
+.controls > * { pointer-events: auto }
+.idle, .idle video { cursor: none }
+.idle .controls { opacity: 0 }
+.idle .controls > * { pointer-events: none }
+.tools, .audio, .time { display: flex; align-items: center }
+.tools { gap: 12px; margin: 0 -6px }
+.tools button:hover { color: #d2c9ff }
+.tools svg { width: 23px; height: 23px; stroke-width: 2 }
+.tools .play svg { width: 22px; height: 22px }
+.time { font-variant-numeric: tabular-nums; gap: 7px; margin-right: auto; font-weight: 600 }
+.slash { opacity: .65 }
+.duration { color: #ffffffce }
+.player input {
+  --value: 0%; --track: linear-gradient(to right, var(--tint) var(--value), #ffffff59 var(--value));
+  display: block; appearance: none; -webkit-appearance: none; height: 24px; width: 100%; cursor: pointer;
+  margin: 0 0 2px; background: transparent; padding: 0; accent-color: var(--tint);
+}
+.player input::-webkit-slider-runnable-track { background: var(--track); height: 4px; border-radius: 4px }
+.player input::-moz-range-track { background: var(--track); height: 4px; border-radius: 4px }
+.player input::-webkit-slider-thumb {
+  appearance: none; width: 13px; height: 13px; margin-top: -4.5px; border-radius: 50%;
+  background: var(--tint); box-shadow: 0 0 5px #08081750;
+}
+.player input::-moz-range-thumb { width: 13px; height: 13px; border-radius: 50%; background: var(--tint); border: none }
+.player .volume { --tint: #fff; width: 0; opacity: 0; transition: all .2s; margin: 0 }
+.audio:is(:hover, :focus-within) .volume { width: 72px; opacity: 1; margin: 0 5px }
+.mute .cross, .muted .waves { display: none }
+.muted .cross { display: block }
+.settings { position: relative }
+.speeds {
+  display: flex; gap: 2px; position: absolute; bottom: 65px; right: -38px;
+  padding: 6px; background: #151620f5; border-radius: 12px; box-shadow: 0 0 0 1px #ffffff26;
+}
+.speeds button { min-width: 45px; border-radius: 7px; font-weight: 600 }
+.speeds button[aria-pressed=true] { background: var(--tint); color: #161225 }
+.error { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; background: #000c; padding: 20px }
+@media (max-width: 640px), (max-height: 420px) {
+  .player { font-size: 12px; --inset: 15px }
+  .center { width: 56px }
+  .controls { padding-top: 16px; padding-bottom: 6px }
+  .tools { gap: 4px }
+  .tools svg, .tools .play svg { width: 19px; height: 19px }
+  .time { gap: 4px; margin-left: 3px }
+  .player .volume { display: none }
+  .player .seek { margin-bottom: -4px }
+  .speeds { bottom: 55px; right: -32px }
+  .speeds button { min-width: 37px }
+  .settings:has(+ .pip:not([hidden])) .speeds { right: -70px }
+}
+@media (max-width: 330px) {
+  .tools { gap: 0 }
+  .player .pip { display: none }
+  .settings:has(+ .pip:not([hidden])) .speeds { right: -30px }
+}
+@media (max-height: 180px), (max-width: 300px) {
+  .center { transform: translateY(-15px); width: 46px }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important }
+}

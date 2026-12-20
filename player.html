@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trái Đất nhìn từ không gian</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="player.css">
+<script src="player.js" defer></script>
+</head>
+<body class="embed">
+  <section class="player" aria-label="Trình phát video" tabindex="0">
+  <video controls playsinline preload="metadata" poster="poster.jpg" src="video.mp4" aria-label="Trái Đất nhìn từ không gian"></video>
+  <div class="ui" hidden>
+    <svg width="0" height="0" class="icons" aria-hidden="true">
+      <symbol id="play-icon" viewBox="0 0 24 24"><path d="M5 4.2c0-1.65 1.35-2.5 2.85-1.62l13 7.8c1.37.82 1.37 2.42 0 3.24l-13 7.8C6.35 22.3 5 21.45 5 19.8Z"/></symbol>
+      <symbol id="pause-icon" viewBox="0 0 24 24"><rect x="5" y="3" width="5" height="18" rx="1.2"/><rect x="14" y="3" width="5" height="18" rx="1.2"/></symbol>
+    </svg>
+    <button class="center" aria-label="Phát video"><svg class="solid"><use href="#play-icon"/></svg></button>
+    <div class="controls">
+      <input class="seek" type="range" aria-label="Tiến độ phát" min="0" value="0" max="100" step="0.01">
+      <div class="tools">
+        <button class="play" title="Phát (K)" aria-label="Phát"><svg class="solid"><use href="#play-icon"/></svg></button>
+        <div class="audio">
+          <button class="mute" title="Tắt âm (M)" aria-label="Tắt âm">
+            <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z" fill="currentColor"/>
+              <path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+              <path class="cross" d="m16 9 6 6m0-6-6 6"/>
+            </svg>
+          </button>
+          <input class="volume" type="range" aria-label="Âm lượng" min="0" value="1" max="1" step="0.05">
+        </div>
+        <div class="time"><span class="elapsed">0:00</span> <span class="slash">/</span> <span class="duration">2:34</span></div>
+        <div class="settings">
+          <button class="speed" title="Tốc độ phát" aria-label="Tốc độ phát" aria-expanded="false">
+            <svg viewBox="0 0 24 24"><path d="m9.5 4 .55-2h3.9l.55 2 2.5 1.45 2-.55 2 3.4-1.45 1.55v4.3L21 15.7l-2 3.4-2-.55L14.5 20l-.55 2h-3.9l-.55-2L7 18.55l-2 .55-2-3.4 1.45-1.55v-4.3L3 8.3l2-3.4 2 .55Z"/><circle cx="12" cy="12" r="3.3"/></svg>
+          </button>
+          <div class="speeds" hidden></div>
+        </div>
+        <button class="pip" title="Hình trong hình" aria-label="Hình trong hình" hidden>
+          <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2.4"/><path d="M12 11h6v5h-6z" fill="currentColor"/></svg>
+        </button>
+        <button class="full" title="Toàn màn hình (F)" aria-label="Toàn màn hình">
+          <svg viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="error" role="alert" hidden></p>
+  </div>
+</section>
+
+</body>
+</html>
